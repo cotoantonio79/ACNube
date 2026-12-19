@@ -1,0 +1,22 @@
+# Dependencias y compilados
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Archivos subidos por los usuarios
+storage/blobs/*
+storage/.tmp/*
+!storage/blobs/.gitkeep
+!storage/.tmp/.gitkeep
+
+# Herramientas y sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

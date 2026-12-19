@@ -1,0 +1,13 @@
+[Unit]
+Description=Buscar nuevas versiones de ACNube cada 5 minutos
+Requires=acnube-update.service
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+RandomizedDelaySec=30
+Unit=acnube-update.service
+
+[Install]
+WantedBy=timers.target
+

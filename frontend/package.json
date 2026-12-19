@@ -1,0 +1,23 @@
+{
+  "name": "acnube-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "bun test",
+    "test:e2e": "bun run tests/e2e.ts"
+  },
+  "dependencies": {
+    "@solidjs/router": "0.15",
+    "solid-js": "1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "typescript": "5",
+    "vite": "7",
+    "vite-plugin-solid": "^2.11.17"
+  }
+}

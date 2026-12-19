@@ -1,0 +1,14 @@
+# El proyecto se despliega en Linux: todo el texto usa LF, también en Windows.
+* text=auto eol=lf
+
+# Los scripts de PowerShell de Windows mantienen su formato habitual.
+*.ps1 text eol=crlf
+
+# Recursos binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+

@@ -1,0 +1,76 @@
+name: acnube
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: acnube
+      POSTGRES_USER: acnube
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U acnube -d acnube"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    logging: *default-logging
+
+  app:
+    image: ${ACNUBE_IMAGE:?Define ACNUBE_IMAGE en .env}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://acnube:${POSTGRES_PASSWORD}@db:5432/acnube
+      BIND_ADDR: 0.0.0.0:8080
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?Define ALLOWED_ORIGINS en .env}
+      COOKIE_SECURE: "true"
+      STORAGE_DIR: /data/storage
+      STATIC_DIR: /app/frontend/dist
+      QUOTA_BYTES: ${QUOTA_BYTES:-5368709120}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-104857600}
+      SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-7}
+      RUST_LOG: acnube_backend=info,tower_http=info
+    volumes:
+      - acnube_storage:/data/storage
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    logging: *default-logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      ACNUBE_DOMAIN: ${ACNUBE_DOMAIN:?Define ACNUBE_DOMAIN en .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *default-logging
+
+volumes:
+  pgdata:
+  acnube_storage:
+  caddy_data:
+  caddy_config:
+

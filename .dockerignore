@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+backend/target
+frontend/node_modules
+frontend/dist
+
+storage
+docs
+*.log
+
