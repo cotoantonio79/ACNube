@@ -261,6 +261,7 @@ push a main o etiqueta v* → pruebas en GitHub Actions → imagen en GHCR
 ```
 
 - La imagen Docker se construye en varias etapas con Bun y Rust y se publica para `linux/amd64` (VPS x86_64).
+- El paquete es público en GHCR (`ghcr.io/cotoantonio79/acnube:latest`), así que el VPS no necesita credenciales para descargarlo.
 - El VPS guarda PostgreSQL, los archivos y los certificados en volúmenes persistentes; una actualización no borra datos.
 - El temporizador `acnube-update.timer` busca la última imagen cada cinco minutos; no hace falta entrar por SSH en cada publicación.
 - Se puede fijar una versión concreta o volver a una anterior cambiando `ACNUBE_IMAGE` en el `.env` del VPS.

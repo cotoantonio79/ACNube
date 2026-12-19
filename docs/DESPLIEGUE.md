@@ -2,6 +2,10 @@
 
 Este documento explica cómo pasar el código a GitHub, publicar una imagen de ACNube y mantener un VPS actualizado automáticamente cada vez que se sube una versión nueva a `main`.
 
+- Repositorio: <https://github.com/cotoantonio79/ACNube>
+- Ejecuciones de GitHub Actions: <https://github.com/cotoantonio79/ACNube/actions>
+- Imagen pública: <https://github.com/cotoantonio79/ACNube/pkgs/container/acnube>
+
 ## Cómo funciona
 
 ```text
@@ -51,17 +55,16 @@ La publicación solo ocurre si pasan las pruebas del backend y del frontend.
 
 ### Acceso del VPS a la imagen
 
-La imagen se publica en `ghcr.io/cotoantonio79/acnube` (los nombres de imagen siempre van en minúsculas). Aunque el repositorio es público, revisa la visibilidad del paquete en GitHub:
+La imagen se publica en `ghcr.io/cotoantonio79/acnube` (los nombres de imagen siempre van en minúsculas) y el paquete es público, así que el VPS puede descargarla sin iniciar sesión. Puedes verlo en <https://github.com/cotoantonio79/ACNube/pkgs/container/acnube>.
 
-- **Paquete público:** el VPS puede descargar la imagen sin iniciar sesión. Puedes hacer público el paquete en GitHub → tu paquete → **Package settings** → **Change visibility**.
-- **Paquete privado:** crea un token clásico de GitHub con el permiso `read:packages` y guárdalo en el VPS así:
+Si en el futuro cambias la visibilidad del paquete a privada, crea un token clásico de GitHub con el permiso `read:packages` y úsalo en el VPS así:
 
-  ```bash
-  sudo docker login ghcr.io -u cotoantonio79
-  # Cuando pida la contraseña, pega el token; no es la contraseña de tu cuenta.
-  ```
+```bash
+sudo docker login ghcr.io -u cotoantonio79
+# Cuando pida la contraseña, pega el token; no es la contraseña de tu cuenta.
+```
 
-  Las credenciales quedan en `/root/.docker/config.json` y el temporizador, que se ejecuta como root, puede usarlas. No guardes el token en `.env` ni en Git.
+Las credenciales quedan en `/root/.docker/config.json` y el temporizador, que se ejecuta como root, puede usarlas. No guardes el token en `.env` ni en Git.
 
 El nombre de la imagen es la ruta completa del repositorio en minúsculas: `cotoantonio79/ACNube` se convierte en `ghcr.io/cotoantonio79/acnube`. El workflow publica ahí las etiquetas `latest`, `main`, la del commit y la de cada etiqueta `v*`.
 
