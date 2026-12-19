@@ -28,7 +28,7 @@ La primera versión no incluye elementos compartidos, enlaces públicos, papeler
 | Frontend | SolidJS 1.9, Solid Router, TypeScript estricto, Vite 7 |
 | Herramientas del frontend | Bun 1.4 (dependencias, scripts y pruebas unitarias) |
 | Pruebas de navegador | Playwright Core con Edge o Chrome, ejecutado con Bun |
-| Despliegue | Docker multiarquitectura, Docker Compose, Caddy (HTTPS), systemd, GitHub Actions y GHCR |
+| Despliegue | Docker (linux/amd64), Docker Compose, Caddy (HTTPS), systemd, GitHub Actions y GHCR |
 
 ### Por qué Bun y Vite
 
@@ -260,7 +260,7 @@ push a main o etiqueta v* → pruebas en GitHub Actions → imagen en GHCR
 → el VPS la descarga cada 5 minutos → recrea solo la aplicación → HTTPS con Caddy
 ```
 
-- La imagen Docker se construye en varias etapas con Bun y Rust y se publica para `linux/amd64` y `linux/arm64`.
+- La imagen Docker se construye en varias etapas con Bun y Rust y se publica para `linux/amd64` (VPS x86_64).
 - El VPS guarda PostgreSQL, los archivos y los certificados en volúmenes persistentes; una actualización no borra datos.
 - El temporizador `acnube-update.timer` busca la última imagen cada cinco minutos; no hace falta entrar por SSH en cada publicación.
 - Se puede fijar una versión concreta o volver a una anterior cambiando `ACNUBE_IMAGE` en el `.env` del VPS.

@@ -11,7 +11,7 @@ git push a main (o etiqueta v*)
 GitHub Actions: pruebas Rust + pruebas y build de SolidJS
         │  solo si todo pasa
         ▼
-Imagen Docker multiarquitectura en GitHub Container Registry (GHCR)
+Imagen Docker para x86_64 en GitHub Container Registry (GHCR)
         │
         ▼  cada 5 minutos
 Temporizador systemd en el VPS → docker compose pull app
@@ -23,7 +23,7 @@ Se recrea solo el contenedor de ACNube; PostgreSQL y los archivos no se tocan
 Caddy sirve HTTPS en tu dominio
 ```
 
-La imagen se publica para `linux/amd64` y `linux/arm64`. PostgreSQL, los archivos y los certificados viven en volúmenes Docker persistentes.
+La imagen se publica para `linux/amd64` (VPS x86_64). PostgreSQL, los archivos y los certificados viven en volúmenes Docker persistentes.
 
 ## Archivos implicados
 
@@ -69,7 +69,7 @@ El nombre de la imagen es la ruta completa del repositorio en minúsculas: `coto
 
 Requisitos:
 
-- VPS Linux (amd64 o arm64) con Docker Engine y el plugin `docker compose`. Instalación oficial: <https://docs.docker.com/engine/install/>.
+- VPS Linux x86_64 (`amd64`) con Docker Engine y el plugin `docker compose`. Instalación oficial: <https://docs.docker.com/engine/install/>.
 - Acceso `sudo` o root.
 - Un dominio (por ejemplo `drive.tudominio.com`) con registro A o AAAA apuntando a la IP del VPS.
 - Puertos TCP `80` y `443`, y UDP `443`, abiertos en el firewall del proveedor y del sistema.
